@@ -1,6 +1,5 @@
 import requests
 import os
-import matplotlib.pyplot as plt
 
 # API url and key                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
 API_URL = f"https://api.restcountries.com/countries/v5"
@@ -49,26 +48,14 @@ def display_results(results):
         print(f"Population:        {country['population']}")
     print("================")
 
-    # """Print results to the terminal in a readable format."""
-    # labels = [r["name"] for r in results]
-    # values = [r["population"] / 1_000_000 for r in results]
-
-    # plt.bar(labels, values)
-    # plt.xticks(rotation=45, ha="right")
-    # plt.xlabel("Country")
-    # plt.ylabel("Population (in millions)")
-    # plt.title("Population of Countries")
-    # plt.tight_layout()
-    # plt.savefig("sample_chart.png")
-    # plt.show()
-
 def main():
     
-    region = input("Enter a region: ")
+    region = input("Enter a region (eg. Europe, Americas, Africa, Asia, or Oceania): ")
     try:
         country_limit = int(input("Enter a limit: "))
     except ValueError as e:
-        print("Invalid entry, please enter a number.")
+        print("Invalid entry, please enter the number of countries to get information for.")
+        return
     data = fetch_data(region, country_limit)
     if not data:
         return
