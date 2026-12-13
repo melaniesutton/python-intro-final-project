@@ -1,10 +1,10 @@
-# [Project Title]
+# [REST COUNTRIES Final Project]
 
-A brief one- or two-sentence description of what this program does.
+This program asks the end user to enter a region and how many countries they with to get information for. 
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [REST Countries](https://restcountries.com/) API.
 
 ## Installation
 
@@ -32,7 +32,7 @@ This project uses the [API Name](https://api-url-here.com) API.
 python main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+Usser enters input to look up a region and a number to limit how many countries are displayed
 
 ## CLI Interactions
 
