@@ -1,10 +1,11 @@
-# [Project Title]
+# [REST COUNTRIES Final Project]
 
-A brief one- or two-sentence description of what this program does.
+This program asks the end user to enter a region and how many countries they wish to get information for. 
+Link to demo video: https://canva.link/7s56xbnezk9cavx 
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [REST Countries](https://restcountries.com/) API.
 
 ## Installation
 
@@ -32,11 +33,16 @@ This project uses the [API Name](https://api-url-here.com) API.
 python main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+User enters input to look up a region and a number to limit how many countries are displayed
 
 ## CLI Interactions
 
 Describe each interaction your CLI supports. For example:
 
-- **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+- **Filter by region** — User enters a region name to see all matching records
+- **Enter a limit** — User enters the maximum number of countries in a region to get information
+
+## Visualization
+
+The chart shows 10 countries with the highest population within a given region. A bar chart is easy to read and understand and used to compare the population of one country to another. 
+
