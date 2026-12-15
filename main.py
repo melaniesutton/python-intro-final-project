@@ -1,5 +1,6 @@
 import requests
 import os
+import matplotlib.pyplot as plt
 
 # API url and key                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
 API_URL = f"https://api.restcountries.com/countries/v5"
@@ -38,6 +39,23 @@ def process_data(data):
         })
     return records
 
+def plot_top_countries(countries, n=10):
+    """Creates a bar chart for the most populous countries in a specific region."""
+    top = sorted(countries,
+        key=lambda c: c["population"],
+        reverse=True)[:n]
+    names = [c["name"] for c in top]
+    pops = [c["population"] / 1_000_000 for c in top]
+    plt.figure(figsize=(10, 6))
+    plt.barh(names[::-1], pops[::-1])
+    plt.xlabel("Population (millions)")
+    plt.ylabel("Country")
+    plt.title(f"Top {n} Most Populous Countries in Europe")
+    plt.tight_layout()
+    plt.savefig("top_countries.png")
+    print("Chart saved to top_countries.png")
+
+
 def display_results(results):
     """Print results to the terminal in a readable format."""
     for country in results:
@@ -47,6 +65,7 @@ def display_results(results):
         print(f"Region:        {country['region']}")
         print(f"Population:        {country['population']}")
     print("================")
+
 
 def main():
     
@@ -62,7 +81,7 @@ def main():
 
     records = process_data(data)
     display_results(records)
-
+    plot_top_countries(records)
 
 if __name__ == "__main__":
     main()
